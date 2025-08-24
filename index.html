@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서울시 구별 날씨 정보</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-cloud-sun"></i> 서울시 구별 날씨</h1>
+            <p class="subtitle">실시간 기상청 단기예보 정보</p>
+        </header>
+
+        <div class="weather-app">
+            <div class="location-selector">
+                <label for="district-select">구 선택:</label>
+                <select id="district-select">
+                    <option value="">구를 선택하세요</option>
+                    <option value="강남구">강남구</option>
+                    <option value="강동구">강동구</option>
+                    <option value="강북구">강북구</option>
+                    <option value="강서구">강서구</option>
+                    <option value="관악구">관악구</option>
+                    <option value="광진구">광진구</option>
+                    <option value="구로구">구로구</option>
+                    <option value="금천구">금천구</option>
+                    <option value="노원구">노원구</option>
+                    <option value="도봉구">도봉구</option>
+                    <option value="동대문구">동대문구</option>
+                    <option value="동작구">동작구</option>
+                    <option value="마포구">마포구</option>
+                    <option value="서대문구">서대문구</option>
+                    <option value="서초구">서초구</option>
+                    <option value="성동구">성동구</option>
+                    <option value="성북구">성북구</option>
+                    <option value="송파구">송파구</option>
+                    <option value="양천구">양천구</option>
+                    <option value="영등포구">영등포구</option>
+                    <option value="용산구">용산구</option>
+                    <option value="은평구">은평구</option>
+                    <option value="종로구">종로구</option>
+                    <option value="중구">중구</option>
+                    <option value="중랑구">중랑구</option>
+                </select>
+                <button id="get-weather-btn" class="weather-btn">
+                    <i class="fas fa-search"></i> 날씨 조회
+                </button>
+            </div>
+
+            <div class="weather-display" id="weather-display">
+                <div class="weather-placeholder">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>구를 선택하고 날씨를 조회해보세요</p>
+                </div>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>날씨 정보를 가져오는 중...</p>
+            </div>
+
+            <div class="error-message" id="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="error-text"></p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>기상청 단기예보 API 기반 | 데이터 출처: 공공데이터포털</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
